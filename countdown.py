@@ -1,6 +1,9 @@
 from tkinter import *
 from tkinter import messagebox
+import pygame
+pygame.mixer.init()
 import time
+alarm=pygame.mixer.Sound("Sounds/sounds countdown/bearstockmusic-alarm-585761.wav")
 window = Tk()
 window.geometry("500x500")
 window.title("Countdown")
@@ -14,7 +17,6 @@ seconds.set("00")
 
 Stopwatchtext_label = Label(window,text="Stopwatch",bg="#5cadff",fg="black",font=("arial",45,"bold"))
 Stopwatchtext_label.place(x=100,y=100)
-
 HourCounter_Entry = Entry(window,textvariable=hours,bg="black",fg="white",font=("arial",40,"bold"),width=2)
 MinutesCounter_Entry = Entry(window,textvariable=minutes,bg="black",fg="white",font=("arial",40,"bold"),width=2)
 SecondsCounter_Entry = Entry(window,textvariable=seconds,bg="black",fg="white",font=("arial",40,"bold"),width=2)
@@ -39,7 +41,9 @@ def countdown() :
         time.sleep(1)
         total_seconds -= 1
     else :
-        messagebox.showinfo("Countdown Done","The countdown finished")    
+        alarm.play()
+        messagebox.showinfo("Countdown Done","The countdown finished")  
+        alarm.stop()  
 
             
         
